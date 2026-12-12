@@ -81,9 +81,10 @@ def main():
               file=sys.stderr)
         return 1
 
-    output_dir = Path(os.environ.get("OUTPUT_DIR") or ".")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR")
+                      or os.environ.get("OUTPUT_DIR") or ".")
     output_dir.mkdir(parents=True, exist_ok=True)
-    with (output_dir / "output.txt").open("w", encoding="utf-8", newline="\n") as fh:
+    with (output_dir / "entry.txt").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(winner_line + "\n")
 
     print(f"candidates={len(CANDIDATES)} gate_pass={gate_pass} "
